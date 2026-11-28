@@ -1,0 +1,187 @@
+{
+ "name": "בדיקה: שליחת חשבוניות דמו לסוכן",
+ "flow": [
+  {
+   "id": 1,
+   "module": "http:DownloadFile",
+   "version": 4,
+   "parameters": {
+    "authenticationType": "noAuth"
+   },
+   "mapper": {
+    "url": "https://raw.githubusercontent.com/yigaldf/agents-lesson-6/phase-3-make-scenario/test-data/invoices/netcom-88123.pdf",
+    "stopOnHttpError": true,
+    "shareCookies": false
+   }
+  },
+  {
+   "id": 2,
+   "module": "http:DownloadFile",
+   "version": 4,
+   "parameters": {
+    "authenticationType": "noAuth"
+   },
+   "mapper": {
+    "url": "https://raw.githubusercontent.com/yigaldf/agents-lesson-6/phase-3-make-scenario/test-data/invoices/anan-plus-2026-0457.pdf",
+    "stopOnHttpError": true,
+    "shareCookies": false
+   }
+  },
+  {
+   "id": 3,
+   "module": "http:DownloadFile",
+   "version": 4,
+   "parameters": {
+    "authenticationType": "noAuth"
+   },
+   "mapper": {
+    "url": "https://raw.githubusercontent.com/yigaldf/agents-lesson-6/phase-3-make-scenario/test-data/invoices/cloudnova-INV-77812.pdf",
+    "stopOnHttpError": true,
+    "shareCookies": false
+   }
+  },
+  {
+   "id": 4,
+   "module": "http:DownloadFile",
+   "version": 4,
+   "parameters": {
+    "authenticationType": "noAuth"
+   },
+   "mapper": {
+    "url": "https://raw.githubusercontent.com/yigaldf/agents-lesson-6/phase-3-make-scenario/test-data/invoices/misradit-3391.pdf",
+    "stopOnHttpError": true,
+    "shareCookies": false
+   }
+  },
+  {
+   "id": 10,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": 13383477
+   },
+   "mapper": {
+    "to": [
+     "yigaldf+invoices@gmail.com"
+    ],
+    "subject": "חשבונית מס 88123 – נטקום תקשורת (בדיקת סוכן)",
+    "bodyType": "rawHtml",
+    "content": "<div dir=\"rtl\">שלום,<br>מצורפת חשבונית מס 88123 עבור שירות אינטרנט עסקי לחודש נובמבר 2026.<br>סה\"כ לתשלום: 249.90 ש\"ח.<br><br>נטקום תקשורת בע\"מ (ספק לדוגמה – מייל בדיקה לסוכן החשבוניות)</div>",
+    "attachments": [
+     {
+      "filename": "netcom-88123.pdf",
+      "data": "{{1.data}}"
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": 13383477
+   },
+   "mapper": {
+    "to": [
+     "yigaldf+invoices@gmail.com"
+    ],
+    "subject": "חשבונית מס/קבלה 2026-0457 – ענן פלוס (בדיקת סוכן)",
+    "bodyType": "rawHtml",
+    "content": "<div dir=\"rtl\">היי,<br>מצורפת חשבונית מס/קבלה על רישיון שרת ענן וגיבוי מנוהל לרבעון 4.<br><br>צוות ענן פלוס (ספק לדוגמה – מייל בדיקה לסוכן החשבוניות)</div>",
+    "attachments": [
+     {
+      "filename": "anan-plus-2026-0457.pdf",
+      "data": "{{2.data}}"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": 13383477
+   },
+   "mapper": {
+    "to": [
+     "yigaldf+invoices@gmail.com"
+    ],
+    "subject": "Your CloudNova invoice INV-77812 (agent test)",
+    "bodyType": "rawHtml",
+    "content": "<div dir=\"rtl\">Hi,<br>Your invoice for November 2026 compute usage is attached. Amount due: USD 84.12.<br><br>CloudNova billing (sample vendor – test email for the invoice agent)</div>",
+    "attachments": [
+     {
+      "filename": "cloudnova-INV-77812.pdf",
+      "data": "{{3.data}}"
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": 13383477
+   },
+   "mapper": {
+    "to": [
+     "yigaldf+invoices@gmail.com"
+    ],
+    "subject": "חשבונית 3391 – משרדית אספקה (בדיקת סוכן)",
+    "bodyType": "rawHtml",
+    "content": "<div dir=\"rtl\">שלום רב,<br>מצורפת חשבונית מס 3391 על ציוד משרדי.<br><br>משרדית אספקה בע\"מ (ספק לדוגמה – מייל בדיקה לסוכן החשבוניות)</div>",
+    "attachments": [
+     {
+      "filename": "misradit-3391.pdf",
+      "data": "{{4.data}}"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": 13383477
+   },
+   "mapper": {
+    "to": [
+     "yigaldf+invoices@gmail.com"
+    ],
+    "subject": "תזכורת: חשבונית מס 88123 – נטקום (בדיקת סוכן)",
+    "bodyType": "rawHtml",
+    "content": "<div dir=\"rtl\">שלום,<br>שולחים שוב את חשבונית 88123 למקרה שלא התקבלה.<br><br>נטקום תקשורת בע\"מ (ספק לדוגמה – בדיקת כפילות לסוכן החשבוניות)</div>",
+    "attachments": [
+     {
+      "filename": "netcom-88123.pdf",
+      "data": "{{1.data}}"
+     }
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": 13383477
+   },
+   "mapper": {
+    "to": [
+     "yigaldf+invoices@gmail.com"
+    ],
+    "subject": "הזמנה לוובינר: איך לנהל חשבוניות בקלות (בדיקת סוכן)",
+    "bodyType": "rawHtml",
+    "content": "<div dir=\"rtl\">שלום,<br>נשמח לראותך בוובינר שלנו ביום שלישי הקרוב על ניהול חשבוניות לעסקים קטנים. ההרשמה חינמית.<br><br>(מייל בדיקה לסוכן החשבוניות – זה אינו חשבונית, הסוכן צריך לדלג עליו)</div>"
+   }
+  }
+ ],
+ "metadata": {
+  "version": 1,
+  "instant": false
+ }
+}
