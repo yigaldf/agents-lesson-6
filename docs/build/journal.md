@@ -12,3 +12,6 @@ Platform Make; Airtable base + attachments; deactivate old "חיפוש חשבו�
 ## 2026-11-28 15:22 — Blocked: Anthropic connection in Make (credential request 9863289e…) — waiting for Yigal to enter his API key.
 ## 2026-11-28 15:36 — Problem: Make Gmail/Google/Drive connections (13383477 etc.) disappeared from the team between 13:13 and 13:35 (not deleted by the agent). scenarios_create failed 'Connection not found'. New Gmail credential request ce7e308a… sent; Neon Peach scenario also affected.
 ## 2026-11-28 15:36 — Blocked: Gmail connection in Make — waiting for Yigal to authorize.
+## 2026-11-28 16:35 — Phase 3 done: S1 created in Make (8863547) on dedicated connections (Claude 13491770, Gmail 13492034, Airtable 13492151). Fixes: pick Claude text block by type; new Airtable connection with write scope.
+## 2026-11-28 16:35 — Phase 4 done: end-to-end run 6150aabc… SUCCESS, 48 ops, 40 s. 4 invoices + files in Airtable, duplicate skipped, non-invoice skipped, Runs row, summary mail. Scheduled daily 07:00 (next 2026-11-29 07:00).
+## 2026-11-28 16:35 — Phase 5 done: AGENT_CONFIG.md updated with effort levels, settings and test results; CLAUDE.md with mistake log.

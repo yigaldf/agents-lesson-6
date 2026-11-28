@@ -6,7 +6,7 @@
    "module": "google-email:executeEmailSearchQuery",
    "version": 4,
    "parameters": {
-    "__IMTCONN__": 13383477
+    "__IMTCONN__": 13492034
    },
    "mapper": {
     "q": "to:yigaldf+invoices@gmail.com -label:invoices-saved newer_than:30d",
@@ -81,7 +81,7 @@
    "version": 1,
    "parameters": {},
    "mapper": {
-    "json": "{{2.content[1].text}}"
+    "json": "{{first(map(2.content; \"text\"; \"type\"; \"text\"))}}"
    }
   },
   {
@@ -96,7 +96,7 @@
        "module": "google-email:updateEmailLabels",
        "version": 4,
        "parameters": {
-        "__IMTCONN__": 13383477
+        "__IMTCONN__": 13492034
        },
        "mapper": {
         "messageId": "{{1.id}}",
@@ -124,7 +124,7 @@
        "module": "google-email:listEmailAttachments",
        "version": 4,
        "parameters": {
-        "__IMTCONN__": 13383477
+        "__IMTCONN__": 13492034
        },
        "filter": {
         "name": "זו חשבונית",
@@ -309,7 +309,7 @@
        "version": 1,
        "parameters": {},
        "mapper": {
-        "json": "{{6.content[1].text}}"
+        "json": "{{first(map(6.content; \"text\"; \"type\"; \"text\"))}}"
        }
       },
       {
@@ -317,7 +317,7 @@
        "module": "airtable:makeApiCall",
        "version": 3,
        "parameters": {
-        "__IMTCONN__": 13385262
+        "__IMTCONN__": 13492151
        },
        "mapper": {
         "url": "v0/appmEKzyFeTSwKeN5/tblyDFvhUYsjbxely",
@@ -346,7 +346,7 @@
            "module": "google-email:updateEmailLabels",
            "version": 4,
            "parameters": {
-            "__IMTCONN__": 13383477
+            "__IMTCONN__": 13492034
            },
            "mapper": {
             "messageId": "{{1.id}}",
@@ -397,7 +397,7 @@
            "module": "airtable:ActionCreateRecord",
            "version": 3,
            "parameters": {
-            "__IMTCONN__": 13385262
+            "__IMTCONN__": 13492151
            },
            "mapper": {
             "base": "appmEKzyFeTSwKeN5",
@@ -440,7 +440,7 @@
            "module": "airtable:uploadAnAttachment",
            "version": 3,
            "parameters": {
-            "__IMTCONN__": 13385262
+            "__IMTCONN__": 13492151
            },
            "mapper": {
             "base": "appmEKzyFeTSwKeN5",
@@ -457,7 +457,7 @@
            "module": "airtable:ActionUpdateRecords",
            "version": 3,
            "parameters": {
-            "__IMTCONN__": 13385262
+            "__IMTCONN__": 13492151
            },
            "mapper": {
             "base": "appmEKzyFeTSwKeN5",
@@ -475,7 +475,7 @@
            "module": "google-email:updateEmailLabels",
            "version": 4,
            "parameters": {
-            "__IMTCONN__": 13383477
+            "__IMTCONN__": 13492034
            },
            "mapper": {
             "messageId": "{{1.id}}",
@@ -499,7 +499,7 @@
            "module": "airtable:ActionCreateRecord",
            "version": 3,
            "parameters": {
-            "__IMTCONN__": 13385262
+            "__IMTCONN__": 13492151
            },
            "mapper": {
             "base": "appmEKzyFeTSwKeN5",
@@ -518,7 +518,7 @@
            "module": "google-email:sendAnEmail",
            "version": 4,
            "parameters": {
-            "__IMTCONN__": 13383477
+            "__IMTCONN__": 13492034
            },
            "mapper": {
             "to": [
@@ -542,7 +542,7 @@
   "version": 1,
   "instant": false,
   "scenario": {
-   "sequential": true,
+   "sequential": false,
    "confidential": true,
    "dataloss": false,
    "dlq": true,

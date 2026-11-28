@@ -4,7 +4,7 @@ No secrets here: connections are referenced by Make connection id only."""
 import json, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ANTHROPIC = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-GMAIL, AIRTABLE = 13383477, 13385262
+GMAIL, AIRTABLE = 13492034, 13492151
 BASE, INV, RUNS = "appmEKzyFeTSwKeN5", "tblyDFvhUYsjbxely", "tblZO3niwFl2Y3JIc"
 LABEL_DONE = "Label_55"                      # existing Gmail label "invoices-saved"
 OWNER = "yigaldf@gmail.com"
@@ -113,7 +113,7 @@ flow = [
      "mapper": {"q": QUERY, "limit": 20, "format": "full", "filterType": "gmailSearch", "includeHtmlBody": False}},
     claude(2, CLASSIFIER_MODEL, prompt("classifier.system.md"), CLASSIFY_SCHEMA,
            [{"type": "text", "text": "Subject: {{1.subject}}\nFrom: {{1.fromName}} <{{1.fromEmail}}>\nAttachments: {{join(map(1.attachments; \"fileName\"); \", \")}}\n\n{{substring(1.fullTextBody; 0; 3000)}}"}], 300, "low"),
-    {"id": 3, "module": "json:ParseJSON", "version": 1, "parameters": {}, "mapper": {"json": "{{2.content[1].text}}"}},
+    {"id": 3, "module": "json:ParseJSON", "version": 1, "parameters": {}, "mapper": {"json": "{{first(map(2.content; \"text\"; \"type\"; \"text\"))}}"}},
     {"id": 4, "module": "builtin:BasicRouter", "version": 1, "routes": [
         {"flow": [label(20, cond("לא חשבונית", "{{3.is_invoice}}", "boolean:equal", "false"))]},
         {"flow": [
@@ -123,7 +123,7 @@ flow = [
             claude(6, EXTRACTOR_MODEL, prompt("extractor.system.md"), EXTRACT_SCHEMA,
                    [{"type": "document", "pdfFileName": "{{5.filename}}", "pdfFileData": "{{5.data}}"},
                     {"type": "text", "text": "Email subject: {{1.subject}}\nEmail body:\n{{substring(1.fullTextBody; 0; 2000)}}"}], 1200, "medium"),
-            {"id": 7, "module": "json:ParseJSON", "version": 1, "parameters": {}, "mapper": {"json": "{{6.content[1].text}}"}},
+            {"id": 7, "module": "json:ParseJSON", "version": 1, "parameters": {}, "mapper": {"json": "{{first(map(6.content; \"text\"; \"type\"; \"text\"))}}"}},
             {"id": 8, "module": "airtable:makeApiCall", "version": 3, "parameters": {"__IMTCONN__": AIRTABLE},
              "mapper": {"url": f"v0/{BASE}/{INV}", "method": "GET",
                         "qs": [{"key": "filterByFormula", "value": "{dedup_key}='" + dedup + "'"},
@@ -135,7 +135,7 @@ flow[1]["mapper"]["system"] = prompt("classifier.system.md")
 # PDF-only gate on the extractor (images are a v2 item)
 flow[3]["routes"][1]["flow"][1]["filter"] = cond("רק PDF", "{{5.mimeType}}", "text:contain:ci", "pdf")
 bp = {"name": "S1 – סוכן קליטת חשבוניות (יומי 07:00)", "flow": flow,
-      "metadata": {"version": 1, "instant": False, "scenario": {"sequential": True, "confidential": True,
+      "metadata": {"version": 1, "instant": False, "scenario": {"sequential": False, "confidential": True,
                     "dataloss": False, "dlq": True, "freshVariables": False, "roundtrips": 1, "maxErrors": 3, "autoCommit": True}}}
 out = HERE / "s1.blueprint.json"
 out.write_text(json.dumps(bp, ensure_ascii=False, indent=1), encoding="utf-8")
