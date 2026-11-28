@@ -60,3 +60,18 @@ skipped `fldHcJ56cx11j9g63`, errors `fldnsexg7nmLn4W8A`, notes `fldgGGmBtgQ0RHNn
 key `fld32xZNIb65SrCTE`, last_run_at `fldqBRwBYIkqvpQC2`.
 
 Seed data: one known supplier (fictional "נטקום תקשורת בע\"מ", tax id 514738293) so the supplier memory has a hit in the test.
+
+## Interface "ניהול חשבוניות" `pbdxXa8cq09XToW1T` (published)
+| Page | ID | What |
+|---|---|---|
+| סקירה | pagYnj6F9b99hHAyW | dashboard: totals ₪, VAT, count, review count, by month, by category, by supplier, recent list |
+| לבדיקה | pagcju6WBBNiJ2TeX | record review: status ∈ {לבדיקה, כפילות}, file thumbnail + editable fields |
+| ארכיון | pagCmJR6WsuRs6IMw | list grouped by year → year_month, excludes נמחק, sum per group |
+| נמחקו | pagOdD4peQ3UuFQ4g | soft-deleted records, restore by setting status back |
+| בריאות הסוכן | pagaafa6gP2YDHJIc | Runs grid |
+| Invoice Detail (record page) | pagKPXk25HFJMGCxo | file preview, editable business fields, read-only extraction group |
+| הוספת חשבונית (standalone form) | pagn710L6MiyN7R1v | unpublished draft — publish from the form builder |
+
+## Airtable automations (drafts — must be turned on in the Airtable UI)
+- A0 `wflvzsKncAuolE8jn` — record created without `source` (form/manual) → source=ידני, status=לבדיקה, reason.
+- A1 `wfljVeQBjdLhCcxoW` — a business field changed → edited_by_human = ✓.
