@@ -34,10 +34,10 @@ EXTRACT_SCHEMA = {"type": "object", "additionalProperties": False,
     "required": ["doc_type", "supplier_name", "supplier_tax_id", "invoice_number", "invoice_date", "total_amount",
                  "amount_before_vat", "vat_amount", "currency", "category", "confidence", "notes"]}
 
-def claude(i, model, system, schema, content, max_tokens):
+def claude(i, model, system, schema, content, max_tokens, effort):
     return {"id": i, "module": "anthropic-claude:createAMessage", "version": 1,
             "parameters": {"__IMTCONN__": ANTHROPIC},
-            "mapper": {"model": model, "max_tokens": max_tokens, "temperature": 0, "system": system,
+            "mapper": {"model": model, "effort": effort, "max_tokens": max_tokens, "temperature": 0, "system": system,
                        "messages": [{"role": "user", "inputType": "multiple", "content": content}],
                        "outputFormat": {"type": "json_schema", "schema": schema}}}
 def label(i, flt=None):
@@ -95,14 +95,14 @@ new_invoice_route = [
                 "record": {"fldcNN6SImB5byZuU": "תקין"}}},
     label(14),
     {"id": 15, "module": "util:TextAggregator", "version": 1, "parameters": {"feeder": 1, "rowSeparator": "\n"},
-     "mapper": {"value": "<li>{{11.fldttRfmFHNGP6vgY}} — {{if(10.review_reason; \"לבדיקה\"; \"נקלט\")}} {{10.review_reason}}</li>"}},
+     "mapper": {"value": "<li>{{" + E + ".invoice_date}} · {{" + E + ".supplier_name}} · {{" + E + ".total_amount}} {{" + E + ".currency}} — {{if(10.review_reason; \"לבדיקה\"; \"נקלט\")}} {{10.review_reason}}</li>"}},
     {"id": 16, "module": "airtable:ActionCreateRecord", "version": 3, "parameters": {"__IMTCONN__": AIRTABLE},
      "mapper": {"base": BASE, "table": RUNS, "typecast": False, "useColumnId": True, "record": {
         "fldohcCKbvRmZYjYX": "{{now}}",
         "fldL0yVaMI5Ew2gPT": "{{length(split(15.text; newline))}}",
         "fldgGGmBtgQ0RHNn2": "{{15.text}}"}}},
     {"id": 17, "module": "google-email:sendAnEmail", "version": 4, "parameters": {"__IMTCONN__": GMAIL},
-     "mapper": {"to": [OWNER], "subject": "סוכן החשבוניות: נקלטו {{16.fldL0yVaMI5Ew2gPT}} חשבוניות חדשות",
+     "mapper": {"to": [OWNER], "subject": "סוכן החשבוניות: נקלטו {{length(split(15.text; newline))}} חשבוניות חדשות",
                 "bodyType": "rawHtml",
                 "content": "<div dir=\"rtl\"><p>בוקר טוב, אלה החשבוניות שנקלטו בריצה האחרונה:</p><ul>{{15.text}}</ul>"
                            f"<p><a href=\"{REVIEW_PAGE}\">לתור הבדיקה בממשק</a></p></div>"}},
@@ -112,7 +112,7 @@ flow = [
     {"id": 1, "module": "google-email:executeEmailSearchQuery", "version": 4, "parameters": {"__IMTCONN__": GMAIL},
      "mapper": {"q": QUERY, "limit": 20, "format": "full", "filterType": "gmailSearch", "includeHtmlBody": False}},
     claude(2, CLASSIFIER_MODEL, prompt("classifier.system.md"), CLASSIFY_SCHEMA,
-           [{"type": "text", "text": "Subject: {{1.subject}}\nFrom: {{1.fromName}} <{{1.fromEmail}}>\nAttachments: {{join(map(1.attachments; \"fileName\"); \", \")}}\n\n{{substring(1.fullTextBody; 0; 3000)}}"}], 300),
+           [{"type": "text", "text": "Subject: {{1.subject}}\nFrom: {{1.fromName}} <{{1.fromEmail}}>\nAttachments: {{join(map(1.attachments; \"fileName\"); \", \")}}\n\n{{substring(1.fullTextBody; 0; 3000)}}"}], 300, "low"),
     {"id": 3, "module": "json:ParseJSON", "version": 1, "parameters": {}, "mapper": {"json": "{{2.content[1].text}}"}},
     {"id": 4, "module": "builtin:BasicRouter", "version": 1, "routes": [
         {"flow": [label(20, cond("לא חשבונית", "{{3.is_invoice}}", "boolean:equal", "false"))]},
@@ -122,7 +122,7 @@ flow = [
              "mapper": {"include": "attachment", "messageId": "{{1.id}}", "returnAttachmentData": True}},
             claude(6, EXTRACTOR_MODEL, prompt("extractor.system.md"), EXTRACT_SCHEMA,
                    [{"type": "document", "pdfFileName": "{{5.filename}}", "pdfFileData": "{{5.data}}"},
-                    {"type": "text", "text": "Email subject: {{1.subject}}\nEmail body:\n{{substring(1.fullTextBody; 0; 2000)}}"}], 1200),
+                    {"type": "text", "text": "Email subject: {{1.subject}}\nEmail body:\n{{substring(1.fullTextBody; 0; 2000)}}"}], 1200, "medium"),
             {"id": 7, "module": "json:ParseJSON", "version": 1, "parameters": {}, "mapper": {"json": "{{6.content[1].text}}"}},
             {"id": 8, "module": "airtable:makeApiCall", "version": 3, "parameters": {"__IMTCONN__": AIRTABLE},
              "mapper": {"url": f"v0/{BASE}/{INV}", "method": "GET",
